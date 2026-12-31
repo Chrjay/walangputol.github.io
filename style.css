@@ -1,0 +1,254 @@
+@font-face { font-family: Chango; src: url(fonts/Chango-latin-ext.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: Chango; src: url(fonts/Chango-latin.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Sofia Sans Condensed"; font-weight: 400 900; src: url(fonts/SofiaSansCondensed-latin-ext.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Sofia Sans Condensed"; font-weight: 400 900; src: url(fonts/SofiaSansCondensed-latin.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122; }
+
+:root {
+  --gabi: #0f1233;
+  --pula: oklch(0.55 0.2 28);
+  --pula-dilim: oklch(0.42 0.16 27);
+  --tinta: oklch(0.26 0.08 28);
+  --dilaw: oklch(0.83 0.165 83);
+  --dilaw-lalim: oklch(0.72 0.155 72);
+  --papel: oklch(0.955 0.025 88);
+  --teal: oklch(0.5 0.09 200);
+  --asul: oklch(0.47 0.12 250);
+  --sulat: Chango, "Arial Black", sans-serif;
+  --basa: "Sofia Sans Condensed", "Arial Narrow", sans-serif;
+  --labas: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--gabi); }
+body { font: 500 1.0625rem/1.4 var(--basa); color: var(--papel); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--papel); outline-offset: 2px; box-shadow: 0 0 0 7px var(--tinta); }
+
+#kalye { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+#kalye[data-tool="lusis"], #kalye[data-tool="torotot"], #kalye[data-tool="walis"] { cursor: none; }
+#kalye:focus-visible { outline-offset: -4px; box-shadow: none; }
+
+/* ---------- itaas ---------- */
+#top {
+  position: fixed; z-index: 3; inset: 0 0 auto; pointer-events: none;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  padding: max(1rem, env(safe-area-inset-top)) clamp(0.875rem, 2.500vw, 2rem) 0;
+}
+#top button { pointer-events: auto; }
+#orasLabel { font-weight: 700; font-size: 1.0625rem; line-height: 1.2; }
+#oras { font: 400 clamp(1.75rem, 4.200vw, 3rem)/1.08 var(--sulat); color: var(--dilaw); white-space: nowrap; }
+#oras i { font-style: normal; display: inline-block; width: 0.8em; text-align: center; }
+#oras i.tuldok { width: 0.36em; }
+#oras small { font-size: 0.5em; margin-right: 0.35em; }
+.daliri { display: flex; align-items: center; gap: 0.35rem; font-weight: 600; margin-top: 0.15rem; }
+.daliri b { font-weight: 900; font-variant-numeric: tabular-nums; }
+.daliri svg { flex: none; }
+#orasLabel, .daliri { text-shadow: 0 1px 3px var(--gabi), 0 0 10px var(--gabi); }
+
+nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.btn {
+  min-height: 44px; padding: 0.5rem 1rem; border-radius: 5px; font-weight: 800; font-size: 1.0625rem; line-height: 1.15;
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  background: var(--papel); color: var(--tinta); transition: scale 150ms ease-out, background-color 150ms ease-out;
+}
+.btn:active { scale: 0.96; }
+.btn.dilaw { background: var(--dilaw); }
+.btn.pula { background: var(--pula); color: var(--papel); }
+.btn.guhit { background: transparent; box-shadow: inset 0 0 0 2px var(--tinta); }
+.btn.bilog { width: 44px; padding: 0; }
+@media (hover: hover) {
+  .btn:hover { background: oklch(1 0.015 88); }
+  .btn.dilaw:hover { background: oklch(0.89 0.15 88); }
+  .btn.pula:hover { background: var(--pula-dilim); }
+  .btn.guhit:hover { background: oklch(0.88 0.04 85); }
+}
+#bTunog .off, #bTunog[aria-pressed="true"] .on { display: none; }
+#bTunog[aria-pressed="true"] .off { display: inline; }
+
+/* ---------- balot ng paputok: the opening label ---------- */
+#intro { position: fixed; z-index: 4; inset: 0; display: grid; grid-template-columns: minmax(0, 35rem); place-content: center; padding: 7rem 1rem 11rem; pointer-events: none; }
+.balot { position: relative; pointer-events: auto; rotate: -2deg; }
+.balot::before, .balot::after {
+  /* pinched paper ends */
+  content: ""; position: absolute; top: 9%; bottom: 9%; width: 2.6rem; background: var(--pula-dilim); z-index: -1;
+}
+.balot::before { right: calc(100% - 4px); clip-path: polygon(100% 0, 100% 100%, 0 92%, 34% 84%, 0 75%, 34% 66%, 0 58%, 34% 50%, 0 41%, 34% 33%, 0 25%, 34% 16%, 0 8%); }
+.balot::after { left: calc(100% - 4px); clip-path: polygon(0 0, 0 100%, 100% 92%, 66% 84%, 100% 75%, 66% 66%, 100% 58%, 66% 50%, 100% 41%, 66% 33%, 100% 25%, 66% 16%, 100% 8%); }
+.etiketa {
+  position: relative; overflow: hidden; isolation: isolate; background: var(--pula); color: var(--papel); text-align: center;
+  padding: clamp(1.4rem, 4vw, 2.200rem) clamp(1rem, 4vw, 2rem) 0;
+  box-shadow: 0 22px 50px oklch(0.15 0.06 280 / 0.6);
+}
+.etiketa::after { content: ""; position: absolute; inset: 6px; border: 3px solid var(--dilaw); pointer-events: none; }
+.sinag {
+  position: absolute; z-index: -1; left: 50%; top: 36%; width: 170%; aspect-ratio: 1; translate: -50% -50%;
+  background: repeating-conic-gradient(var(--pula-dilim) 0 7.500deg, transparent 7.500deg 15deg);
+}
+h1 {
+  font: 400 clamp(2.4rem, 12vw, 4.9rem)/0.9 var(--sulat); letter-spacing: -0.02em; color: var(--dilaw);
+  text-shadow: 0.045em 0.05em 0 var(--tinta); text-transform: uppercase;
+}
+h1 span { display: block; color: var(--papel); font-size: 1.22em; }
+.pangako { font-weight: 800; font-size: clamp(1.2rem, 3.600vw, 1.5rem); line-height: 1.2; margin: 1.1rem auto 1.2rem; max-width: 26ch; text-wrap: balance; }
+.sindihan {
+  font: 400 1.5rem/1 var(--sulat); color: var(--tinta); background: var(--dilaw); padding: 1.05rem 2.200rem 1.100rem;
+  box-shadow: 0 5px 0 var(--tinta); border-radius: 4px; transition: translate 120ms ease-out, box-shadow 120ms ease-out, background-color 150ms ease-out;
+}
+.sindihan:active { translate: 0 4px; box-shadow: 0 1px 0 var(--tinta); }
+@media (hover: hover) { .sindihan:hover { background: oklch(0.89 0.15 88); } }
+.laman {
+  display: flex; justify-content: center; gap: 0.4rem 1.6rem; flex-wrap: wrap; background: var(--dilaw); color: var(--tinta);
+  margin: 1.700rem -2rem 0; padding: 0.7rem 2.500rem 1.1rem; font-size: 1.0625rem; line-height: 1.2;
+}
+.laman div { display: flex; gap: 0.35rem; }
+.laman dt { font-weight: 500; }
+.laman dd { font-weight: 900; }
+.mitsa { position: absolute; right: 4%; bottom: calc(100% - 6px); width: clamp(120px, 32%, 180px); overflow: visible; }
+#mitsa { stroke: oklch(0.66 0.09 130); stroke-width: 5; }
+#apoy { opacity: 0; }
+.nagsisindi #apoy { opacity: 1; }
+#intro.putok { visibility: hidden; opacity: 0; transition: opacity 90ms ease-out, visibility 0s 90ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .balot { animation: dating 800ms var(--labas) both; }
+  @keyframes dating { from { opacity: 0; transform: translateY(40px) rotate(5deg); } }
+}
+
+/* ---------- tindahan ---------- */
+#tindahan { position: fixed; z-index: 3; inset: auto 0 0; background: var(--dilaw); color: var(--tinta); padding-bottom: env(safe-area-inset-bottom); }
+.karatula { background: var(--pula); color: var(--papel); display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: 0 clamp(0.875rem, 2.500vw, 2rem); }
+#turo { font-size: 1.125rem; line-height: 1.15; font-weight: 600; text-wrap: balance; padding: 0.3rem 0; }
+#turo b { font-weight: 900; }
+#bTulong { flex: none; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#paninda { display: flex; overflow-x: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 0.35rem clamp(0.4rem, 1.500vw, 1.5rem) 0.5rem; scroll-padding: 0 3rem; }
+#paninda::-webkit-scrollbar { display: none; }
+#paninda button {
+  position: relative; isolation: isolate; flex: 1 0 84px; min-width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  font-weight: 800; font-size: 1rem; line-height: 1.02; padding: 0.15rem 0.2rem 0.1rem; text-wrap: balance;
+}
+#paninda canvas { width: 66px; height: 66px; display: block; transition: translate 200ms var(--labas), scale 200ms var(--labas); transform-origin: 50% 100%; }
+#paninda .ngalan { min-height: 2.05em; display: grid; place-items: center; }
+#paninda button::before {
+  /* starburst price sign behind the chosen one */
+  content: ""; position: absolute; z-index: -1; top: -6px; left: 50%; width: 84px; height: 84px; translate: -50% 0; background: var(--papel); scale: 0; transition: scale 260ms var(--labas);
+  clip-path: polygon(50% 0, 58% 14%, 71% 5%, 74% 20%, 90% 17%, 86% 32%, 100% 37%, 89% 48%, 100% 60%, 86% 66%, 91% 82%, 75% 80%, 71% 95%, 59% 86%, 50% 100%, 41% 86%, 29% 95%, 25% 80%, 9% 82%, 14% 66%, 0 60%, 11% 48%, 0 37%, 14% 32%, 10% 17%, 26% 20%, 29% 5%, 42% 14%);
+}
+#paninda button[aria-pressed="true"]::before { scale: 1; }
+#paninda button[aria-pressed="true"] .ngalan { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 2px; }
+@media (hover: hover) { #paninda button:hover canvas { translate: 0 -4px; } }
+#paninda button:active canvas { scale: 0.96; }
+#paninda button:focus-visible { outline-color: var(--tinta); outline-offset: -4px; box-shadow: none; }
+.bawal { position: absolute; top: 4px; right: 4px; rotate: 9deg; background: var(--pula); color: var(--papel); font-weight: 900; font-size: 0.8125rem; line-height: 1; padding: 3px 5px 4px; }
+
+/* ---------- usap-usapan ---------- */
+#bubbles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.usap {
+  position: absolute; left: 0; top: 0; background: var(--papel); color: var(--tinta); font-weight: 800; font-size: 1.0625rem; line-height: 1.15;
+  padding: 0.4rem 0.7rem 0.45rem; border-radius: 12px; max-width: 15rem; width: max-content;
+}
+.usap::after { content: ""; position: absolute; top: calc(100% - 1px); left: var(--buntot, 50%); translate: -50% 0; border: 7px solid transparent; border-top-color: var(--papel); border-bottom: 0; }
+.usap.alis { opacity: 0; transition: opacity 200ms ease-out; }
+@media (prefers-reduced-motion: no-preference) { .usap { animation: sabi 260ms var(--labas); } @keyframes sabi { from { opacity: 0; scale: 0.8; } } }
+
+/* ---------- alas-dose ---------- */
+#bilang { position: fixed; z-index: 2; inset: 0 0 24%; display: grid; place-items: center; pointer-events: none; font: 400 clamp(11rem, 42vmin, 26rem)/1 var(--sulat); color: var(--dilaw); text-shadow: 0.03em 0.035em 0 var(--pula); }
+#bilang:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) { #bilang span { animation: bagsak 420ms var(--labas); } @keyframes bagsak { from { scale: 1.7; opacity: 0; } } }
+#talonan { position: fixed; z-index: 3; left: 50%; bottom: calc(var(--dock, 160px) + 10px); translate: -50% 0; text-align: center; white-space: nowrap; }
+#bTalon { font: 400 clamp(1.6rem, 6vw, 2.200rem)/1 var(--sulat); background: var(--pula); color: var(--papel); padding: 0.8rem 1.700rem 0.9rem; border-radius: 6px; box-shadow: 0 7px 0 var(--tinta); transition: translate 90ms ease-out, box-shadow 90ms ease-out; }
+#bTalon:active { translate: 0 6px; box-shadow: 0 1px 0 var(--tinta); }
+#tangkad { margin-top: 0.8rem; font-weight: 800; font-size: 1.1875rem; text-shadow: 0 1px 3px var(--gabi), 0 0 10px var(--gabi); font-variant-numeric: tabular-nums; }
+
+/* ---------- sulat (airmail) ---------- */
+.sulat {
+  position: fixed; z-index: 5; right: clamp(0.875rem, 2.500vw, 2rem); top: 5rem; width: min(24rem, calc(100vw - 1.75rem)); max-height: calc(100dvh - 6rem); overflow-y: auto; overscroll-behavior: contain;
+  color: var(--tinta); padding: 1.25rem 1.4rem 1.4rem; border: 9px solid transparent; box-shadow: 0 24px 60px oklch(0.12 0.05 280 / 0.65);
+  background: linear-gradient(var(--papel) 0 0) padding-box, repeating-linear-gradient(-45deg, var(--pula) 0 13px, var(--papel) 13px 26px, var(--asul) 26px 39px, var(--papel) 39px 52px) border-box;
+}
+@media (prefers-reduced-motion: no-preference) { .sulat { animation: bukas 320ms var(--labas); } @keyframes bukas { from { opacity: 0; translate: 0 14px; } } }
+.ulo { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.5rem; }
+.sulat h2 { font: 400 1.5rem/1.08 var(--sulat); color: var(--pula-dilim); text-wrap: balance; }
+.sara { flex: none; width: 44px; height: 44px; margin: -0.6rem -0.75rem 0 0; display: grid; place-items: center; }
+.sulat label { display: block; font-weight: 800; margin-top: 0.9rem; }
+.sulat input { width: 100%; min-height: 46px; border: 0; border-bottom: 2px solid var(--tinta); border-radius: 0; background: transparent; font-size: 1.25rem; font-weight: 600; padding: 0.2rem 0.1rem; }
+.sulat input::placeholder { color: oklch(0.5 0.04 50); font-weight: 400; opacity: 1; }
+.sulat input:focus-visible { outline: 0; box-shadow: none; border-bottom-color: var(--pula); background: oklch(0.91 0.06 88); }
+.gawin { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+#padalaSabi { font-weight: 700; margin-top: 0.75rem; }
+#padalaSabi:empty { display: none; }
+#iLink { font-size: 1rem; }
+.sulat ol { padding-left: 1.3rem; margin: 0.5rem 0 1rem; font-size: 1.1875rem; font-weight: 600; }
+.sulat li { margin-bottom: 0.45rem; }
+.sulat li::marker { font-weight: 900; color: var(--pula); }
+.sulat p, .sulat li { text-wrap: pretty; }
+.sulat p + p { margin-top: 0.9rem; }
+.sulat :focus-visible { outline-color: var(--tinta); box-shadow: none; }
+
+.tago { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sulat .link, #studio .link { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; padding: 0; }
+
+/* ---------- hiling ---------- */
+.uri { border: 0; padding: 0; margin-top: 0.75rem; display: flex; gap: 0.4rem; }
+.uri legend { font-weight: 800; margin-bottom: 0.4rem; }
+.sulat .uri label { margin: 0; flex: 1; position: relative; }
+.sulat .uri input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.uri span { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--tinta); border-radius: 5px; font-weight: 800; }
+.uri input:checked + span { background: var(--pula); border-color: var(--pula); color: var(--papel); }
+.uri input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.hanay { display: flex; justify-content: space-between; align-items: baseline; }
+#hBilang { font-variant-numeric: tabular-nums; }
+.sulat textarea { display: block; width: 100%; resize: none; font: 700 1.375rem/1.2 var(--basa); color: inherit; background: transparent; border: 0; border-bottom: 2px solid var(--tinta); border-radius: 0; padding: 0.3rem 0.1rem; }
+.sulat textarea::placeholder { color: oklch(0.5 0.04 50); font-weight: 400; opacity: 1; }
+.sulat textarea:focus-visible { outline: 0; box-shadow: none; border-bottom-color: var(--pula); background: oklch(0.91 0.06 88); }
+#hiling label[for="iSino"] { margin-top: 0.3rem; }
+#bLaunch { width: 100%; margin-top: 1.25rem; font: 400 1.625rem/1 var(--sulat); background: var(--pula); color: var(--papel); padding: 0.95rem 1rem 1.050rem; border-radius: 5px; box-shadow: 0 5px 0 var(--tinta); transition: translate 120ms ease-out, box-shadow 120ms ease-out, background-color 150ms ease-out; }
+#bLaunch:active { translate: 0 4px; box-shadow: 0 1px 0 var(--tinta); }
+@media (hover: hover) { #bLaunch:hover { background: var(--pula-dilim); } }
+#rSabi { font-weight: 800; font-size: 1.375rem; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+#rStatus { font-weight: 700; }
+#rStatus:empty, #sSabi:empty { display: none; }
+#rLink { font-size: 1rem; }
+
+/* ---------- studio: the 9:16 recording ---------- */
+#studio { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 1.25rem; background: oklch(0.17 0.06 280); color: var(--papel); }
+#studio[open] { display: grid; grid-template-columns: auto minmax(0, 21rem); place-content: center; align-items: center; gap: clamp(1.5rem, 5vw, 4.500rem); }
+#studio::backdrop { background: oklch(0.17 0.06 280); }
+#sStage { height: min(calc(100dvh - 2.500rem), 54rem); aspect-ratio: 9 / 16; background: var(--gabi); }
+#sStage > * { width: 100%; height: 100%; display: block; object-fit: contain; }
+.mando .malaki { font: 400 clamp(1.5rem, 3vw, 2.200rem)/1.08 var(--sulat); color: var(--dilaw); margin-bottom: 0.6rem; text-wrap: balance; }
+.mando .btn { font-size: 1.125rem; }
+#sBar { appearance: none; display: block; width: 100%; height: 12px; margin: 1.1rem 0 1.25rem; border: 0; background: oklch(0.3 0.07 285); }
+#sBar::-webkit-progress-bar { background: oklch(0.3 0.07 285); }
+#sBar::-webkit-progress-value { background: var(--dilaw); }
+#sBar::-moz-progress-bar { background: var(--dilaw); }
+.maliit { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.75rem; }
+#sSabi { font-weight: 700; margin-top: 0.75rem; text-wrap: pretty; overflow-wrap: anywhere; }
+
+.noscript { position: fixed; inset: 40% 1rem auto; z-index: 9; text-align: center; font-weight: 800; font-size: 1.5rem; }
+
+@media (max-width: 720px) {
+  #top { flex-direction: column; gap: 0.6rem; }
+  nav { justify-content: flex-start; gap: 0.4rem; }
+  .btn { padding-inline: 0.7rem; }
+  #top .btn.bilog { width: 44px; padding: 0; }
+  #studio { padding: 0.875rem; }
+  #studio[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; justify-items: center; gap: 0.875rem; }
+  #sStage { height: min(calc(100dvh - 15.500rem), calc((100vw - 1.75rem) * 16 / 9)); }
+  .mando { width: 100%; min-height: 12.500rem; }
+  .mando .gawin { margin-top: 0.5rem; }
+  #intro { padding: 11rem 1.9rem 10.500rem; }
+  .haba { display: none; }
+  .balot::before, .balot::after { width: 1.5rem; }
+  .laman { gap: 0.1rem 1rem; }
+  .sulat { top: auto; bottom: 0.875rem; }
+}
+@media (max-height: 620px) {
+  #intro { padding: 1rem 1rem 1rem; }
+  .laman, .mitsa { display: none; }
+  .etiketa { padding-bottom: 1.5rem; }
+  h1 { font-size: 3rem; }
+  .pangako { margin-block: 0.6rem; }
+  #paninda .ngalan { min-height: 0; }
+  #paninda canvas { width: 46px; height: 46px; }
+}

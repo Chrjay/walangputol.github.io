@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walang Putol: online na paputok, kumpleto ang daliri</title>
+<meta name="description" content="Magpaputok sa kanto nang walang napuputulan. Kwitis, lusis, Sinturon ni Hudas, at torotot, sabay sa countdown ng Pilipinas. Libre.">
+<meta property="og:title" content="Walang Putol: online na paputok">
+<meta property="og:description" content="Magpaputok sa kanto nang walang napuputulan. Puwede ring magpadala ng kwitis sa pamilya, nasaan man sila.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f1233">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 30 29H2Z' fill='%23d8342a' stroke='%234a1410' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='m16 13 2 4.500 5 .4-3.800 3.200 1.200 4.900-4.400-2.700-4.400 2.700 1.200-4.900L9 17.900l5-.4Z' fill='%23ffd34d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="kalye" tabindex="0" role="button" aria-label="Ang kalye. Pindutin ang Enter para sindihan ang napiling paputok."></canvas>
+<div id="bubbles" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="orasan">
+    <p id="orasLabel">Bago mag-bagong taon sa Pinas</p>
+    <p id="oras" role="timer" aria-live="off"></p>
+    <p class="daliri">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V5.500a1.500 1.500 0 0 1 3 0V11m0-6.500V4a1.500 1.500 0 0 1 3 0v7m0-5.500a1.500 1.500 0 0 1 3 0V12m0-3.500a1.500 1.500 0 0 1 3 0V15a7 7 0 0 1-7 7h-1c-2.500 0-4-1-5.500-3L3.300 15a1.600 1.600 0 0 1 2.500-2L7 14.300"/></svg>
+      <span><b id="sindi">0</b> sindi, <b>10/10</b> pa rin ang daliri</span>
+    </p>
+  </div>
+  <nav aria-label="Mga gawain">
+    <button id="bHiling" class="btn dilaw" type="button" aria-expanded="false" aria-controls="hiling">Mag-wish<span class="haba">&nbsp;sa langit</span></button>
+    <button id="bPadala" class="btn" type="button" aria-expanded="false" aria-controls="padala">Magpadala<span class="haba">&nbsp;ng kwitis</span></button>
+    <button id="bPraktis" class="btn" type="button">Praktis<span class="haba">&nbsp;ng 12:00</span></button>
+    <button id="bKuha" class="btn bilog" type="button" aria-label="Kunan ng litrato" title="Kunan ng litrato">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.500-2.500h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.500"/></svg>
+    </button>
+    <button id="bTunog" class="btn bilog" type="button" aria-pressed="false" aria-label="Patayin ang tunog" title="Tunog">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4Z"/><path class="on" d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.800a7.500 7.500 0 0 1 0 10.400"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="intro">
+  <div class="balot">
+    <svg class="mitsa" viewBox="0 0 200 90" aria-hidden="true">
+      <path id="mitsa" d="M192 14C168 2 148 10 142 28s-22 22-36 8-34-8-34 14 10 26 8 38" fill="none" stroke-linecap="round"/>
+      <g id="apoy"><circle r="13" fill="#ff8634" opacity=".45"/><circle r="7" fill="#ffd34d"/><circle r="3.500" fill="#fff6e2"/></g>
+    </svg>
+    <div class="etiketa">
+      <div class="sinag" aria-hidden="true"></div>
+      <h1>Walang <span>Putol</span></h1>
+      <p class="pangako" id="pangako">Paputok sa kanto, walang napuputulan.</p>
+      <button id="bSindi" class="sindihan" type="button">Sindihan</button>
+      <dl class="laman">
+        <div><dt>Laman</dt><dd>12 paputok, 1 walis</dd></div>
+        <div><dt>Pulbura</dt><dd>0 gramo</dd></div>
+        <div><dt>Para sa</dt><dd>apo hanggang lola</dd></div>
+      </dl>
+    </div>
+  </div>
+</main>
+
+<p id="bilang" aria-live="assertive"></p>
+<div id="talonan" hidden>
+  <button id="bTalon" type="button">Talon!</button>
+  <p id="tangkad">Para tumangkad ngayong taon</p>
+</div>
+
+<section id="hiling" class="sulat" aria-labelledby="hHiling" hidden>
+  <form id="fHiling" autocomplete="off">
+    <div class="ulo">
+      <h2 id="hHiling">Ipaputok mo sa langit</h2>
+      <button type="button" class="sara" data-sara aria-label="Isara">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <fieldset class="uri">
+      <legend>Ano ito?</legend>
+      <label><input type="radio" name="uri" value="reso" checked><span>Resolution</span></label>
+      <label><input type="radio" name="uri" value="manifest"><span>Manifest</span></label>
+      <label><input type="radio" name="uri" value="hugot"><span>Hugot</span></label>
+    </fieldset>
+    <div class="hanay"><label for="iHiling">Sabihin mo na</label><span id="hBilang" aria-hidden="true"></span></div>
+    <textarea id="iHiling" data-una rows="2" maxlength="60" enterkeyhint="go"></textarea>
+    <button type="button" id="bIdeya" class="link">Wala akong maisip, bigyan mo ako</button>
+    <label for="iSino">Pangalan mo (kung gusto mo)</label>
+    <input id="iSino" maxlength="20" placeholder="Ana">
+    <button type="submit" id="bLaunch">Launch</button>
+  </form>
+</section>
+
+<section id="resulta" class="sulat" aria-labelledby="hResulta" hidden>
+  <div class="ulo">
+    <h2 id="hResulta">Narinig ng langit</h2>
+    <button type="button" class="sara" data-sara aria-label="Isara">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <p id="rSabi"></p>
+  <div class="gawin">
+    <button type="button" class="btn pula" id="bVideo" data-una>Gawing video sa Story</button>
+    <button type="button" class="btn guhit" id="bLink">I-share ang link</button>
+  </div>
+  <button type="button" class="link" id="bUlit">Paputukin ulit</button>
+  <p id="rStatus" role="status"></p>
+  <input id="rLink" readonly aria-label="Link ng hiling" hidden>
+</section>
+
+<dialog id="studio" aria-labelledby="hStudio">
+  <h2 id="hStudio" class="tago">Video na 9:16</h2>
+  <div id="sStage"></div>
+  <div class="mando">
+    <div id="sRec">
+      <p class="malaki">Nire-record ang langit</p>
+      <p>Mga sampung segundo lang. Huwag munang aalis sa page.</p>
+      <progress id="sBar" max="1" value="0" aria-label="Pag-record"></progress>
+      <button type="button" class="btn" id="sKansela">Kanselahin</button>
+    </div>
+    <div id="sTapos" hidden>
+      <p class="malaki">Handa na sa Story mo</p>
+      <div class="gawin">
+        <button type="button" class="btn dilaw" id="sShare" hidden>I-share</button>
+        <button type="button" class="btn dilaw" id="sVideo">I-download ang video</button>
+        <button type="button" class="btn" id="sGif">I-download ang GIF</button>
+      </div>
+      <p class="maliit"><button type="button" class="link" id="sUlit">I-record ulit</button> <button type="button" class="link" id="sIsara">Bumalik sa kalye</button></p>
+    </div>
+    <p id="sSabi" role="status"></p>
+  </div>
+</dialog>
+
+<section id="padala" class="sulat" aria-labelledby="hPadala" hidden>
+  <form id="fPadala" autocomplete="off">
+    <div class="ulo">
+      <h2 id="hPadala">Kwitis para sa malayo</h2>
+      <button type="button" class="sara" data-sara aria-label="Isara">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p>Isulat ang bati. Pagbukas nila ng link, puputok ito sa langit.</p>
+    <label for="iPara">Para kay</label>
+    <input id="iPara" data-una maxlength="24" placeholder="Nanay" required>
+    <label for="iSabi">Sasabihin ng langit</label>
+    <input id="iSabi" maxlength="48" placeholder="Miss ko na luto mo" required>
+    <label for="iMula">Galing kay</label>
+    <input id="iMula" maxlength="24" placeholder="Jun, Dubai" required>
+    <div class="gawin">
+      <button type="submit" class="btn pula">Kunin ang link</button>
+      <button type="button" class="btn guhit" id="bSubok">Subukan muna</button>
+    </div>
+    <p id="padalaSabi" role="status"></p>
+    <input id="iLink" readonly aria-label="Link ng kwitis" hidden>
+  </form>
+</section>
+
+<section id="tulong" class="sulat" aria-labelledby="hTulong" hidden>
+  <div class="ulo">
+    <h2 id="hTulong">Kung may naputukan talaga</h2>
+    <button type="button" class="sara" data-sara aria-label="Isara">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <ol>
+    <li>Hugasan agad ng malinis at umaagos na tubig.</li>
+    <li>Takpan ng malinis na tela.</li>
+    <li>Dumiretso sa ospital, kahit maliit ang sugat. Delikado ang tetano.</li>
+  </ol>
+  <p><a class="btn pula" href="tel:911">Tumawag sa 911</a></p>
+  <p>Ang mga may tatak na <b>bawal</b> dito ay kasama sa mga ipinagbabawal na paputok sa Pilipinas. Dito mo na lang sindihan.</p>
+</section>
+
+<footer id="tindahan">
+  <div class="karatula">
+    <p id="turo" aria-live="polite"></p>
+    <button id="bTulong" type="button" aria-expanded="false" aria-controls="tulong">May naputukan?</button>
+  </div>
+  <div id="paninda" role="group" aria-label="Pumili ng paputok"></div>
+</footer>
+
+<noscript><p class="noscript">Kailangan ng JavaScript para makapagpaputok dito.</p></noscript>
+
+<script src="js/audio.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/gif.js"></script>
+<script src="js/hiling.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
